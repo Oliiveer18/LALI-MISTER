@@ -5,7 +5,7 @@
 <link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="La míster">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#6d0f2b;--deep:#4a081c;--ink:#fff3e6;--soft:#f3c9c4;--gold:#ffd978;--dark:#3a0615}
 *{box-sizing:border-box;min-width:0}
@@ -68,7 +68,12 @@ background:conic-gradient(from 150deg at 50% -8%,transparent 0 4deg,#ffffff1c 6d
  <h1>¡Te ha tocado la mejor carta!</h1>
  <div id="hers"></div>
  <p>99 en todo. No se puede bajar, porque es la verdad.</p>
- <button id="next1">Hay otra carta en el sobre</button>
+ <button id="next1">Hay algo más en el sobre</button>
+</section>
+<section class="stage" id="s8" hidden>
+ <h1>También hay una nota</h1>
+ <div class="note" id="nota"><b>Lali,</b><p>Te amooo muchoo feliz navidaaaddd mi bebé preciosa, siempre juntitos</p><i></i></div>
+ <button id="next8">Y queda otra carta</button>
 </section>
 <section class="stage" id="s2" hidden>
  <h1 id="t2"></h1>
@@ -111,6 +116,11 @@ background:conic-gradient(from 150deg at 50% -8%,transparent 0 4deg,#ffffff1c 6d
 .sp{background:linear-gradient(135deg,#fff,#f7dfe2);color:var(--bg);padding:14px;border:3px solid var(--gold);border-radius:10px;font:800 21px/1.1 "Saira Condensed",sans-serif}
 .sp small{display:block;font:400 14px/1.4 Saira,sans-serif;margin-top:6px}
 .sec{margin-top:34px}
+#next8{position:relative}
+.note{position:relative;width:min(100%,400px);background:linear-gradient(170deg,#fffaf2,#ffeedd);color:#5a0b22;padding:34px 26px 96px;border-radius:6px;box-shadow:0 26px 40px #2b0410aa;transform:rotate(-1.5deg);text-align:left;font:600 33px/1.2 Caveat,"Bradley Hand",cursive;overflow:hidden}
+.note b{display:block;font-size:44px;font-weight:700;margin-bottom:10px}.note p{margin:0;max-width:none;overflow-wrap:anywhere}
+.note svg{position:absolute;right:14px;bottom:-26px;width:112px}
+.note i{position:absolute;left:26px;bottom:26px;width:34px;height:34px}.note i::before,.note i::after{content:"";position:absolute;left:17px;top:0;width:17px;height:28px;border-radius:17px 17px 0 0;background:#d41f36;transform:rotate(-45deg);transform-origin:0 100%}.note i::after{left:0;transform:rotate(45deg);transform-origin:100% 100%}
 .goal{background:var(--deep);border-radius:12px;padding:14px;margin-top:10px;overflow-wrap:anywhere}
 .goal p{margin:0;font-weight:600}.goal small{display:block;color:var(--soft);font-size:14px;margin-top:2px}.goal .row{margin:10px 0 0}.goal .row button{flex:1 1 100px;font-size:18px}
 .goal button.alt{background:var(--bg)}
@@ -186,12 +196,12 @@ const URLB=DB.replace(/\/+$/,'')+'/salas/'+SALA;
 addEventListener('hashchange',()=>location.reload());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ST=[
-['MIM','Mimos',[['Abrazo por la espalda',4],['Masaje sin pedirlo',8],['Mimos hasta dormirme',6]],[['Prefirió el móvil',-6],['Me dio la espalda en la cama',-4]]],
-['HUM','Hacerme reír',[['Me dolía la barriga de reír',8],['Chiste malo, pero funcionó',3],['Bailecito ridículo',5]],[['Repitió el mismo chiste',-3],['Se rio solo él',-5]]],
-['DET','Detalles',[['Me trajo chocolate',6],['Se acordó de algo que dije',8],['Mensaje bonito porque sí',5]],[['No notó mi cambio de pelo',-8],['«¿Hoy era hoy?»',-10]]],
+['MIM','Mimos',[['Me dio un beso en la frente',6],['Masaje sin pedirlo',8],['Mimos hasta dormirme',6]],[['Prefirió el móvil',-6],['Me dio la espalda en la cama',-4]]],
+['HUM','Hacerme reír',[['Me hizo reír cuando estaba de bajón',10],['Me dolía la barriga de reír',8],['Chiste malo, pero funcionó',3]],[['Repitió el mismo chiste',-3],['Se rio solo él',-5]]],
+['DET','Detalles',[['Vino a verme solo para estar un rato',8],['Me hizo algo con sus propias manos',10],['Me trajo dulces',6]],[['No notó mi cambio de pelo',-8],['«¿Hoy era hoy?»',-10]]],
 ['PAC','Paciencia',[['Esperó a que me arreglara',5],['Aguantó mi drama entero',8],['Vio mi serie sin quejarse',6]],[['Resopló. Lo oí.',-4],['«¿Te falta mucho?» x5',-6]]],
 ['COC','Cocina',[['Me ayudó a cocinar',8],['Trajo el postre',6],['Repitió plato y me aplaudió',5]],[['Se sentó a esperar el plato',-5],['Dijo que le faltaba sal',-4]]],
-['ESC','Escuchar',[['Se acordó de lo que le conté',7],['Dejó el móvil para oírme',6],['Escuchó sin dar soluciones',8]],[['Dijo «sí, sí» y no era una pregunta',-7],['«¿Qué? Perdona»',-4]]]];
+['ESC','Escuchar',[['Se acordó de lo que le conté',7],['Dejó el móvil para oírme',6],['Escuchó sin dar soluciones',8]],[['Dijo «sí, sí» y no era una pregunta',-4],['Se le olvidó lo que le conté',-7]]]];
 const SP=[['Novio de la semana','Rendimiento impecable'],['Pinche del año','La mejor ayuda en mi cocina'],['Héroe del chocolate','Llegó justo a tiempo'],['Masajista titular','Manos de oro'],['Me hizo llorar de risa','Casi no respiro'],['Partidazo','Ese día lo hizo todo bien']];
 const PEN=['Traerme mi dulce favorito','Un masaje de 15 minutos','Yo elijo la peli y él no resopla','Una carta a mano con tres motivos para volver'];
 const dot=t=>/[.!?…]$/.test(t)?t:t+'.';
@@ -227,7 +237,7 @@ const list=()=>{
  $('yellow').disabled=S.yellow>1;$('yellow').textContent=S.yellow>1?'Está en el banquillo':S.yellow===1?'Sacar segunda amarilla':'Sacar amarilla';
  $('free').hidden=S.yellow<2;$('free').textContent=S.pen?'Ya ha cumplido, puede volver':'Le perdono, puede volver';$('cond').hidden=S.yellow<2||!S.pen;$('cond').textContent='Para volver: '+S.pen;$('undo').disabled=!S.hist.length;$('empty').hidden=S.album.length>0;
  $('album').innerHTML=S.album.slice().reverse().map(a=>`<div class="sp">${esc(SP[a.k]?.[0]||'')}<small>${esc(SP[a.k]?.[1]||'')}<br>${esc(a.d)}</small></div>`).join('');extra()};
-const show=(n,anim)=>{S.step=n;turn++;if(ROL==='m')pon(KEY+'-paso',n);for(let i=0;i<8;i++)$('s'+i).hidden=i!==n;
+const show=(n,anim)=>{S.step=n;turn++;if(ROL==='m')pon(KEY+'-paso',n);for(let i=0;i<9;i++)$('s'+i).hidden=i!==n;
  if(n===0){$('pack').classList.remove('go');$('pack').innerHTML=CAT+'<b>LAURA</b><span>Edición única</span>'}
  if(n===1){$('hers').innerHTML=card('icono',99,'MÍS','LAURA',CAT,Array(6).fill(99));if(anim)enter($('hers'))}
  if(n===2){$('t2').textContent=S.signed?'Y este es tu fichaje':'Vaya. Este viene sin valorar';$('p2').textContent=S.signed?'Sigue a tus órdenes, míster.':'Has fichado a este jugador. Llega con todo a 0 y solo tú puedes ponerle nota. Desde hoy, tú eres la míster.';$('next2').textContent=S.signed?'Volver a mi equipo':'Ponerle nota';$('his0').innerHTML=mine();if(anim)enter($('his0'))}
@@ -253,7 +263,9 @@ const picks=cb=>{const all=[...$('dbody').querySelectorAll('.why')];
  const mark=x=>all.forEach(y=>{y.classList.toggle('on',y===x);y.setAttribute('aria-pressed',y===x)});mark(null);
  all.forEach(x=>x.onclick=()=>{const off=x.classList.contains('on');mark(off?null:x);cb(off?null:x)});return mark};
 $('pack').onclick=()=>{if($('pack').classList.contains('go'))return;$('pack').classList.add('go');setTimeout(()=>show(1,1),calm?0:800)};
-$('next1').onclick=()=>show(2,1);
+$('nota').insertAdjacentHTML('beforeend',CAT);
+$('next1').onclick=()=>show(8,1);
+$('next8').onclick=()=>show(2,1);
 $('next2').onclick=()=>show(S.signed?4:3,1);
 $('name').oninput=e=>{S.name=e.target.value;$('his1').innerHTML=mine();S.signed?sync(500):save()};
 $('name').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
@@ -394,7 +406,7 @@ const got=(k,v,all)=>{if(k in out)return false;
   const o=clean(parse(v));if(!o||(!all&&o.rev<=S.rev))return false;S={...o,photo:S.photo,step:S.step};return true}
  return false};
 const paint=(boot,ch)=>{save();if(ROL==='n'){if(boot||ch)player(ch&&!boot);return}
- if(boot){const st=S.signed?(S.step>=3?4:lee(KEY+'-paso')===null?4:S.step):Math.min(S.step,3);show(st)}
+ if(boot){const st=S.signed?(S.step>=3?4:lee(KEY+'-paso')===null?4:S.step):S.step===8?8:Math.min(S.step,3);show(st)}
  else if(ch){if(!S.signed)show(0);else if(S.step===4)show(4);else save()}
  ask()};
 let es=null;
