@@ -111,6 +111,26 @@ background:conic-gradient(from 150deg at 50% -8%,transparent 0 4deg,#ffffff1c 6d
 .sp{background:linear-gradient(135deg,#fff,#f7dfe2);color:var(--bg);padding:14px;border:3px solid var(--gold);border-radius:10px;font:800 21px/1.1 "Saira Condensed",sans-serif}
 .sp small{display:block;font:400 14px/1.4 Saira,sans-serif;margin-top:6px}
 .sec{margin-top:34px}
+.goal{background:var(--deep);border-radius:12px;padding:14px;margin-top:10px;overflow-wrap:anywhere}
+.goal p{margin:0;font-weight:600}.goal small{display:block;color:var(--soft);font-size:14px;margin-top:2px}.goal .row{margin:10px 0 0}.goal .row button{flex:1 1 100px;font-size:18px}
+.goal button.alt{background:var(--bg)}
+.mine{display:flex;gap:8px;align-items:stretch;margin-top:8px}.mine .why{margin:0;overflow-wrap:anywhere}.mine .x{flex:none;width:48px;padding:0;background:none;color:var(--soft);border:2px solid #ffffff2e}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}#od,#of{grid-template-columns:repeat(4,minmax(0,1fr))}.opts button{line-height:1.1;background:var(--bg);color:var(--ink);font-size:17px;padding:6px 8px}.opts .on{background:var(--gold);color:var(--dark)}
+.graph svg{display:block;width:100%;height:190px}.graph text{font:600 13px Saira,sans-serif;fill:var(--soft)}.graph .big{font:800 22px "Saira Condensed",sans-serif;fill:var(--gold)}
+.week dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}.week dl div{background:var(--deep);border-radius:12px;padding:12px}.week dt{font-size:14px;color:var(--soft)}.week dd{margin:0;font:800 25px/1.1 "Saira Condensed",sans-serif;color:var(--gold)}
+.week blockquote{margin:12px 0;font:600 22px/1.25 "Saira Condensed",sans-serif;overflow-wrap:anywhere}
+#rev{width:100%;height:100%;max-width:none;max-height:none;border-radius:0;margin:0;padding:24px 16px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#b32148,var(--bg) 60%,var(--deep));overflow:hidden auto}
+#rev .in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative}
+#rev p{margin:0;overflow-wrap:anywhere;font-size:18px}
+#rev .num{font:800 min(42vw,190px)/.9 "Saira Condensed",sans-serif;color:var(--gold)}
+#rev .dif{font:800 34px/1 "Saira Condensed",sans-serif;padding:8px 18px;border-radius:10px;background:#a5f0b4;color:#0d3b1a}#rev .dif.dn{background:#ffb0a8;color:#5a0b10}
+#rev .tier{font:800 30px/1.1 "Saira Condensed",sans-serif}
+#rev .tarj{width:130px;height:185px;border-radius:12px;background:linear-gradient(120deg,#ffe02e,#fff08a 45%,#f4c900);transform:rotate(9deg);box-shadow:0 20px 34px #2b0410aa;animation:pop .5s ease-out}
+#rev .sp{width:210px;font-size:30px;padding:26px 18px;animation:pop .5s ease-out}
+#rev .ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+@keyframes pop{from{transform:scale(.2) rotate(-30deg);opacity:0}}
+.conf{position:fixed;top:-30px;width:10px;height:16px;animation:fall 2.6s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .ask{background:var(--ink);color:var(--dark);border-radius:14px;padding:16px;margin:14px 0;overflow-wrap:anywhere}
 .log{list-style:none;margin:8px 0;padding:0}.log li{padding:10px 0;border-bottom:1px solid #ffffff2e;overflow-wrap:anywhere}.log small{display:block;color:var(--soft);font-size:14px}.log .new small::after{content:" · nuevo";color:var(--gold);font-weight:600}
 div.stat{cursor:default}
@@ -129,6 +149,9 @@ dialog::backdrop{background:#1d020bcc}
  <div id="stats"></div>
  <div class="row"><button class="yel" id="yellow">Sacar amarilla</button><button id="special">Dar carta especial</button></div>
  <p id="cond" style="font-weight:600;overflow-wrap:anywhere" hidden></p><button id="free" style="width:100%" hidden></button>
+ <div class="sec"><h2>Objetivos</h2><p id="gempty">Ponle un reto con premio.</p><div id="goals"></div><button id="gnew" style="width:100%;margin-top:12px">Poner un objetivo</button></div>
+ <div class="sec week" id="wk"></div>
+ <div class="sec graph"><h2>Cómo va su media</h2><div id="gr"></div></div>
  <div class="row"><button class="alt" id="undo">Deshacer lo último</button></div>
  <div class="sec"><h2>Cartas especiales</h2><p id="empty">Todavía no se ha ganado ninguna.</p><div id="album"></div></div>
  <div class="row sec"><button class="alt" id="edit">Cambiar nombre o foto</button><button class="alt" id="again">Volver a abrir el sobre</button></div>
@@ -141,11 +164,15 @@ dialog::backdrop{background:#1d020bcc}
  <p id="jcond" style="font-weight:600;overflow-wrap:anywhere" hidden></p>
  <div class="row"><button id="jdone" hidden>He cumplido la condena</button><button class="alt" id="jprot">Protestar al árbitro</button></div>
  <p id="jwait" role="status" style="overflow-wrap:anywhere"></p>
- <div id="jstats"></div>
+ <div class="sec"><h2>Tus objetivos</h2><p id="jgempty">La míster no te ha puesto ninguno.</p><div id="jgoals"></div></div>
+ <div class="sec"><h2>Tus notas</h2><div id="jstats"></div></div>
+ <div class="sec week" id="jwk"></div>
+ <div class="sec graph"><h2>Cómo va tu media</h2><div id="jgr"></div></div>
  <div class="sec"><h2>Lo que ha pasado</h2><ul class="log" id="jlog"></ul></div>
  <div class="sec"><h2>Tus cartas especiales</h2><p id="jempty">Todavía no te has ganado ninguna.</p><div id="jalbum" class="alb"></div></div>
  </div></div></section>
 </main>
+<dialog id="rev" aria-label="Novedades de la míster"><div class="in" id="rin"></div></dialog>
 <dialog id="dlg" aria-label="Decisión de la míster"><div id="dbody"></div><button class="alt" id="close" style="width:100%;margin-top:14px;background:none;border:2px solid var(--soft)">Cerrar</button></dialog>
 
 <script>{
@@ -169,7 +196,7 @@ const SP=[['Novio de la semana','Rendimiento impecable'],['Pinche del año','La 
 const PEN=['Traerme mi dulce favorito','Un masaje de 15 minutos','Yo elijo la peli y él no resopla','Una carta a mano con tres motivos para volver'];
 const dot=t=>/[.!?…]$/.test(t)?t:t+'.';
 const own=(id,label,ph)=>`<div style="margin-top:16px"><label for="${id}" style="font-weight:600">${label}</label><input type="text" id="${id}" maxlength="70" autocomplete="off" placeholder="${ph}"></div>`;
-const blank=()=>({step:0,name:'',photo:'',stats:[0,0,0,0,0,0],yellow:0,pen:'',album:[],hist:[],log:[],n:0,rev:0,signed:false});
+const blank=()=>({step:0,name:'',photo:'',stats:[0,0,0,0,0,0],yellow:0,pen:'',album:[],hist:[],log:[],n:0,rev:0,goals:[],mot:[[],[],[],[],[],[]],penas:[],hl:[],frase:null,signed:false});
 let S=blank(),msg=null,out={},busy=false,timer=0,seen=0;
 const save=()=>pon(KEY,JSON.stringify({S,msg,out}));
 const packet=()=>{const {step,photo,...d}=S;return JSON.stringify(d)};
@@ -199,7 +226,7 @@ const list=()=>{
  $('stats').innerHTML=ST.map((s,i)=>`<button class="stat" data-i="${i}"><span>${s[1]}</span><b>${S.stats[i]}</b><i style="--w:${S.stats[i]}%"></i></button>`).join('');
  $('yellow').disabled=S.yellow>1;$('yellow').textContent=S.yellow>1?'Está en el banquillo':S.yellow===1?'Sacar segunda amarilla':'Sacar amarilla';
  $('free').hidden=S.yellow<2;$('free').textContent=S.pen?'Ya ha cumplido, puede volver':'Le perdono, puede volver';$('cond').hidden=S.yellow<2||!S.pen;$('cond').textContent='Para volver: '+S.pen;$('undo').disabled=!S.hist.length;$('empty').hidden=S.album.length>0;
- $('album').innerHTML=S.album.slice().reverse().map(a=>`<div class="sp">${esc(SP[a.k]?.[0]||'')}<small>${esc(SP[a.k]?.[1]||'')}<br>${esc(a.d)}</small></div>`).join('')};
+ $('album').innerHTML=S.album.slice().reverse().map(a=>`<div class="sp">${esc(SP[a.k]?.[0]||'')}<small>${esc(SP[a.k]?.[1]||'')}<br>${esc(a.d)}</small></div>`).join('');extra()};
 const show=(n,anim)=>{S.step=n;turn++;if(ROL==='m')pon(KEY+'-paso',n);for(let i=0;i<8;i++)$('s'+i).hidden=i!==n;
  if(n===0){$('pack').classList.remove('go');$('pack').innerHTML=CAT+'<b>LAURA</b><span>Edición única</span>'}
  if(n===1){$('hers').innerHTML=card('icono',99,'MÍS','LAURA',CAT,Array(6).fill(99));if(anim)enter($('hers'))}
@@ -208,12 +235,15 @@ const show=(n,anim)=>{S.step=n;turn++;if(ROL==='m')pon(KEY+'-paso',n);for(let i=
   $('rates').innerHTML=S.signed?'':ST.map((s,i)=>`<div class="rate"><label for="r${i}">${s[1]}<output id="o${i}">${S.stats[i]}</output></label><input type="range" id="r${i}" data-i="${i}" min="0" max="99" value="${S.stats[i]}"></div>`).join('')}
  if(n===4){$('his2').innerHTML=mine();list()}
  save();if(anim)scrollTo(0,0)};
-const keep=()=>{S.hist=[...S.hist,{stats:[...S.stats],yellow:S.yellow,pen:S.pen,album:[...S.album],n:S.n}].slice(-20)};
-const note=t=>{S.n++;S.log=[...S.log,{n:S.n,t:Date.now(),x:t}].slice(-40)};
-const done=(msg,quiet)=>{if(!quiet)note(msg);sync();list();flip($('his2'),mine());$('news').textContent=msg;$('dlg').close();
+const keep=()=>{S.hist=[...S.hist,{stats:[...S.stats],yellow:S.yellow,pen:S.pen,album:[...S.album],goals:S.goals.map(g=>({...g})),n:S.n}].slice(-20)};
+const note=(t,e)=>{S.n++;S.log=[...S.log,{n:S.n,t:Date.now(),x:t,...(e?{e}:{})}].slice(-120);
+ const m=avg();if(!S.hl.length||S.hl.at(-1).m!==m)S.hl=[...S.hl,{n:S.n,t:Date.now(),m}].slice(-200)};
+const done=(msg,quiet,e)=>{if(!quiet)note(msg,e);sync();list();flip($('his2'),mine());$('news').textContent=msg;$('dlg').close();
  if(innerWidth<760)scrollTo({top:0,behavior:calm?'auto':'smooth'})};
-const setStat=(i,b,why)=>{const a=S.stats[i],t=tier(avg());keep();S.stats[i]=b;const u=tier(avg());
- done(`${ST[i][0]} ${a} → ${b}. ${why}${u!==t?` Ahora es carta ${u}.`:''}`)};
+const TN={bronce:'de bronce',plata:'de plata',oro:'de oro',icono:'icono'},ORD=Object.keys(TN);
+const bump=(i,b)=>{const a=S.stats[i],t=tier(avg());S.stats[i]=b;const u=tier(avg());return{i,a,b,...(u!==t?{u,up:ORD.indexOf(u)>ORD.indexOf(t)}:{})}};
+const setStat=(i,b,why)=>{keep();const e={k:'stat',w:why,...bump(i,b)};
+ done(`${ST[i][0]} ${e.a} → ${b}. ${why}${e.u?` Ahora es carta ${TN[e.u]}.`:''}`,0,e)};
 const clamp=v=>Math.max(0,Math.min(99,Math.round(+v)||0));
 /* Todas las ventanas funcionan igual: primero eliges o escribes, y solo el botón de abajo confirma. */
 const open=(title,body,ok,cls='')=>{$('dbody').innerHTML=`<h2 tabindex="-1" autofocus style="outline:0">${title}</h2>${body}<button id="ok" class="${cls}" style="width:100%;margin-top:14px">${ok}</button>`;
@@ -232,39 +262,112 @@ $('photo').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return
  const bad=()=>{URL.revokeObjectURL(u);$('perr').textContent='No he podido abrir esa foto. Prueba con otra o con una captura de pantalla.'};
  im.onerror=bad;im.onload=()=>{try{const k=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,im.width*k);c.height=Math.max(1,im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(u);$('nopic').hidden=false;$('his1').innerHTML=mine();send('foto',S.photo)}catch(_){bad()}};im.src=u};
 $('nopic').onclick=()=>{S.photo='';$('nopic').hidden=true;$('his1').innerHTML=mine();send('foto',null)};
-$('sign').onclick=()=>{const first=!S.signed;S.signed=true;if(first)note(`¡Fichado! Media de ${avg()}.`);sync();show(4,1);enter($('his2'));$('news').textContent=first?`¡Fichado! Media de ${avg()}.`:''};
+$('sign').onclick=()=>{const first=!S.signed;S.signed=true;if(first)note(`¡Fichado! Media de ${avg()}.`,{k:'sign'});sync();show(4,1);enter($('his2'));$('news').textContent=first?`¡Fichado! Media de ${avg()}.`:''};
+const sg=d=>(d>0?'+':'−')+Math.abs(d);
+const mots=a=>a.length?'<p style="margin:16px 0 0;font-weight:600">Los tuyos</p>'+a.map((m,j)=>`<div class="mine"><button class="why ${m.d<0?'dn':''}" data-d="${+m.d||0}"><span>${esc(m.t)}</span>${m.d?`<b>${sg(m.d)}</b>`:''}</button><button class="x" data-j="${j}" aria-label="Quitar de la lista">×</button></div>`).join(''):'';
+const wireX=del=>$('dbody').querySelectorAll('.x').forEach(x=>x.onclick=()=>{const row=x.parentNode,w=row.querySelector('.why');if(w.classList.contains('on'))w.click();const all=[...$('dbody').querySelectorAll('.x')];del(all.indexOf(x));row.remove()});
 $('stats').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,s=ST[i],was=S.stats[i];let why='';
- open(`${s[1]}: ${was}`,[...s[2],...s[3]].map(w=>`<button class="why ${w[1]<0?'dn':''}" data-d="${w[1]}"><span>${w[0]}</span><b>${w[1]>0?'+':'−'}${Math.abs(w[1])}</b></button>`).join('')+own('mw','O escribe tu propio motivo','Lo que ha hecho esta vez')+`<div class="rate" style="border:0"><label for="man">Nota nueva<output id="mo" for="man"></output></label><input type="range" id="man" min="0" max="99" value="${was}"></div>`,'');
+ open(`${s[1]}: ${was}`,[...s[2],...s[3]].map(w=>`<button class="why ${w[1]<0?'dn':''}" data-d="${w[1]}"><span>${w[0]}</span><b>${w[1]>0?'+':'−'}${Math.abs(w[1])}</b></button>`).join('')+mots(S.mot[i])+own('mw','O escribe tu propio motivo','Lo que ha hecho esta vez')+`<div class="rate" style="border:0"><label for="man">Nota nueva<output id="mo" for="man"></output></label><input type="range" id="man" min="0" max="99" value="${was}"></div>`,'');
+ wireX(j=>{S.mot[i]=S.mot[i].filter((_,q)=>q!==j);sync()});
  const upd=()=>{const v=+$('man').value;$('mo').textContent=v;$('ok').disabled=v===was;$('ok').textContent=v===was?'Elige motivo o mueve la nota':`Confirmar: ${was} → ${v}`};
  const mark=picks(x=>{why=x?x.querySelector('span').textContent:'';$('mw').value='';$('man').value=clamp(was+(x?+x.dataset.d:0));upd()});
  $('mw').oninput=()=>{if(why){why='';mark(null);$('man').value=was;upd()}};
  $('man').oninput=upd;upd();
- $('ok').onclick=()=>setStat(i,clamp($('man').value),dot($('mw').value.trim()||why||'Porque lo dice la míster'))};
+ $('ok').onclick=()=>{const t=$('mw').value.trim(),v=clamp($('man').value);if(t&&v!==was)S.mot[i]=[...S.mot[i].filter(m=>m.t!==t),{t,d:v-was}].slice(-8);setStat(i,v,dot($('mw').value.trim()||why||'Porque lo dice la míster'))}};
 $('special').onclick=()=>{let k=-1;open('¿Qué se ha ganado?',SP.map((s,k)=>`<button class="why" data-k="${k}">${s[0]}</button>`).join(''),'Dar la carta');$('ok').disabled=true;
  picks(x=>{k=x?+x.dataset.k:-1;$('ok').disabled=k<0});
- $('ok').onclick=()=>{if(k<0)return;keep();S.album=[...S.album,{k,d:new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}];done('Carta especial: '+SP[k][0]+'.')}};
+ $('ok').onclick=()=>{if(k<0)return;keep();S.album=[...S.album,{k,d:new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}];done('Carta especial: '+SP[k][0]+'.',0,{k:'sp',s:k})}};
 $('yellow').onclick=()=>{if(S.yellow>1)return;
  if(!S.yellow){open('¿Por qué se la sacas?',own('yw','Escribe el motivo (si quieres)','Él sabe lo que ha hecho'),'Sacar amarilla','yel');
-  $('ok').onclick=()=>{const t=$('yw').value.trim();keep();S.yellow=1;done('Tarjeta amarilla. '+(t?dot(t)+' ':'')+'A la próxima, banquillo.')};return}
- let p='';open('Segunda amarilla. ¿Cómo se gana volver?','<p>Elige una condena o escribe la tuya. Luego confirma abajo.</p>'+PEN.map(p=>`<button class="why">${p}</button>`).join('')+own('yw','O escribe tu propia condena','Lo que tiene que hacer'),'Mandarlo al banquillo');$('ok').disabled=true;
- const mark=picks(x=>{p=x?x.textContent:'';$('yw').value='';$('ok').disabled=!p});
+  $('ok').onclick=()=>{const t=$('yw').value.trim();keep();S.yellow=1;done('Tarjeta amarilla. '+(t?dot(t)+' ':'')+'A la próxima, banquillo.',0,{k:'am',w:t})};return}
+ let p='';open('Segunda amarilla. ¿Cómo se gana volver?','<p>Elige una condena o escribe la tuya. Luego confirma abajo.</p>'+PEN.map(p=>`<button class="why"><span>${p}</span></button>`).join('')+mots(S.penas.map(t=>({t})))+own('yw','O escribe tu propia condena','Lo que tiene que hacer'),'Mandarlo al banquillo');$('ok').disabled=true;wireX(j=>{S.penas=S.penas.filter((_,q)=>q!==j);sync()});
+ const mark=picks(x=>{p=x?x.querySelector('span').textContent:'';$('yw').value='';$('ok').disabled=!p});
  $('yw').oninput=()=>{mark(null);p=$('yw').value.trim();$('ok').disabled=!p};
- $('ok').onclick=()=>{if(!p)return;keep();S.yellow=2;S.pen=p;done('Segunda amarilla. ¡Al banquillo! Para volver: '+dot(p))}};
+ $('ok').onclick=()=>{if(!p)return;if($('yw').value.trim())S.penas=[...S.penas.filter(t=>t!==p),p].slice(-8);keep();S.yellow=2;S.pen=p;done('Segunda amarilla. ¡Al banquillo! Para volver: '+dot(p),0,{k:'ban',w:p})}};
 $('free').onclick=()=>{keep();S.yellow=0;S.pen='';if(msg?.tipo==='cumplida')answer();done('Vuelve al campo. Que no se relaje.')};
-$('undo').onclick=()=>{const p=S.hist.pop();if(!p)return;S.log=S.log.filter(l=>l.n<=p.n);const {n,...q}=p;Object.assign(S,q);done('Deshecho. Aquí no ha pasado nada.',1)};
+$('undo').onclick=()=>{const p=S.hist.pop();if(!p)return;S.log=S.log.filter(l=>l.n<=p.n);S.hl=S.hl.filter(l=>l.n<=p.n);const {n,...q}=p;Object.assign(S,q);done('Deshecho. Aquí no ha pasado nada.',1)};
 $('edit').onclick=()=>show(3,1);$('again').onclick=()=>show(0,1);$('close').onclick=()=>$('dlg').close();
 const clean=v=>{if(!v||!Array.isArray(v.stats)||v.stats.length!==6)return null;const o={...blank(),...v},alb=a=>Array.isArray(a)?a.filter(x=>x&&SP[x.k]):[];
  o.stats=o.stats.map(clamp);o.name=String(o.name||'').slice(0,14);o.photo=String(o.photo||'');o.pen=String(o.pen||'');o.yellow=[0,1,2].includes(o.yellow)?o.yellow:0;o.album=alb(o.album);o.rev=+o.rev||0;o.n=+o.n||0;
- o.hist=Array.isArray(o.hist)?o.hist.filter(x=>x&&Array.isArray(x.stats)&&x.stats.length===6&&Array.isArray(x.album)):[];o.log=Array.isArray(o.log)?o.log.filter(x=>x&&x.x):[];return o};
+ o.hist=Array.isArray(o.hist)?o.hist.filter(x=>x&&Array.isArray(x.stats)&&x.stats.length===6&&Array.isArray(x.album)):[];const arr=a=>Array.isArray(a)?a.filter(Boolean):[];o.log=arr(o.log).filter(x=>x.x);
+ for(const l of o.log)if(!l.e){const m=/^([A-Z]{3}) (\d+) → (\d+)\. ?(.*)$/.exec(l.x),i=m?ST.findIndex(q=>q[0]===m[1]):-1;if(i>=0)l.e={k:'stat',i,a:+m[2],b:+m[3],w:m[4]};else if(/^Tarjeta amarilla/.test(l.x))l.e={k:'am',w:''};else if(/^Segunda amarilla/.test(l.x))l.e={k:'ban',w:o.pen}}
+ for(const l of o.log)if(l.e&&(l.e.k==='stat'||l.e.k==='ok')&&!ST[l.e.i])delete l.e;
+ o.goals=arr(o.goals).filter(g=>g.x&&ST[g.i]&&+g.d>0);o.mot=ST.map((_,i)=>arr(arr(o.mot)[i]).filter(m=>m.t&&+m.d));o.penas=arr(o.penas).map(String);o.hl=arr(o.hl).filter(h=>+h.t&&Number.isFinite(+h.m));
+ if(!o.hl.length&&o.signed)o.hl=[{n:0,t:o.log.at(-1)?.t||Date.now(),m:Math.round(o.stats.reduce((a,b)=>a+b)/6)}];if(!o.frase?.x)o.frase=null;return o};
 const parse=t=>{try{return JSON.parse(t)}catch(e){return null}};
 /* Lado de la míster: lo que pide el novio */
 const answer=()=>{msg=null;send('novio',null);ask()};
 const ask=()=>{$('ask').hidden=!msg;if(!msg)return;const c=msg.tipo==='cumplida';
+ if(msg.tipo==='objetivo'){const g=S.goals.find(g=>g.id===msg.id);if(!g){if(S.signed)answer();return}$('askt').textContent='Dice que lo ha conseguido';$('askp').textContent=g.x+'. Premio: +'+g.d+' en '+ST[g.i][1]+'.';$('yes').textContent='Es verdad, premio';$('no').textContent='No cuela';return}
  $('askt').textContent=c?'Dice que ha cumplido':'El jugador protesta';$('askp').textContent=c?(S.pen||'Pide volver al campo.'):'«'+msg.x+'»';
  $('yes').textContent=c?'Es verdad, que vuelva':'Tiene razón';$('no').textContent=c?'No cuela':'Protesta denegada'};
-$('yes').onclick=()=>{const m=msg;if(!m)return;if(m.tipo==='cumplida'){if(S.yellow>1)$('free').onclick();else answer();return}answer();keep();done('Protesta aceptada: «'+m.x+'».');};
-$('no').onclick=()=>{const m=msg;if(!m)return;answer();keep();done(m.tipo==='cumplida'?'No cuela. Sigue en el banquillo.':'Protesta denegada: «'+m.x+'».')};
+$('yes').onclick=()=>{const m=msg;if(!m)return;if(m.tipo==='objetivo'){answer();award(m.id);return}if(m.tipo==='cumplida'){if(S.yellow>1)$('free').onclick();else answer();return}answer();keep();done('Protesta aceptada: «'+m.x+'».');};
+$('no').onclick=()=>{const m=msg;if(!m)return;answer();keep();done(m.tipo==='objetivo'?'No cuela. El objetivo «'+m.x+'» sigue pendiente.':m.tipo==='cumplida'?'No cuela. Sigue en el banquillo.':'Protesta denegada: «'+m.x+'».')};
 /* Lado del novio */
+const IDEA=[['Tráeme mi dulce favorito',2],['Prepárame una cita sorpresa',2],['Un masaje sin que te lo pida',0],['Hazme reír hasta llorar',1]];
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);d.setHours(23,59,59,0);return d.getTime()};
+const late=g=>g.f&&g.f<Date.now();
+const plazo=g=>!g.f?'Sin prisa':late(g)?'Se acabó el plazo':'Hasta el '+new Date(g.f).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+const goalHtml=(g,b)=>`<div class="goal"><p>${esc(g.x)}</p><small>Premio: ${sg(+g.d)} en ${ST[g.i][1]}. ${plazo(g)}.</small><div class="row">${b}</div></div>`;
+const award=id=>{const g=S.goals.find(g=>g.id===id);if(!g)return;keep();const e={k:'ok',w:g.x,...bump(g.i,clamp(S.stats[g.i]+ +g.d))};S.goals=S.goals.filter(q=>q.id!==id);
+ done(`Objetivo cumplido: «${g.x}». ${ST[g.i][0]} ${e.a} → ${e.b}.${e.u?` Ahora es carta ${TN[e.u]}.`:''}`,0,e)};
+$('gnew').onclick=()=>{let i=2,d=10,f=7,pick='';
+ open('Nuevo objetivo','<p>Elige una idea o escribe la tuya. Luego confirma abajo.</p>'+IDEA.map(q=>`<button class="why" data-i="${q[1]}"><span>${q[0]}</span></button>`).join('')+own('gx','O escribe tu propio objetivo','Lo que tiene que conseguir')
+ +`<p style="margin:16px 0 0;font-weight:600">Le sube</p><div class="opts" id="oi">${ST.map((q,j)=>`<button data-v="${j}">${q[1]}</button>`).join('')}</div><p style="margin:14px 0 0;font-weight:600">Premio</p><div class="opts" id="od">${[5,10,15,20].map(v=>`<button data-v="${v}">+${v}</button>`).join('')}</div><p style="margin:14px 0 0;font-weight:600">Plazo</p><div class="opts" id="of">${[[0,'Hoy'],[3,'3 días'],[7,'7 días'],[-1,'Sin prisa']].map(q=>`<button data-v="${q[0]}">${q[1]}</button>`).join('')}</div>`,'Ponerle el objetivo');
+ const paintO=()=>{for(const[id,v]of[['oi',i],['od',d],['of',f]])for(const b of $(id).children){b.classList.toggle('on',+b.dataset.v===v);b.setAttribute('aria-pressed',+b.dataset.v===v)}$('ok').disabled=!($('gx').value.trim()||pick)};
+ $('oi').onclick=e=>{if(e.target.dataset.v){i=+e.target.dataset.v;paintO()}};$('od').onclick=e=>{if(e.target.dataset.v){d=+e.target.dataset.v;paintO()}};$('of').onclick=e=>{if(e.target.dataset.v){f=+e.target.dataset.v;paintO()}};
+ const mark=picks(x=>{pick=x?x.textContent:'';$('gx').value='';if(x)i=+x.dataset.i;paintO()});$('gx').oninput=()=>{mark(null);pick='';paintO()};paintO();
+ $('ok').onclick=()=>{const x=$('gx').value.trim()||pick;if(!x)return;keep();const g={id:Date.now().toString(36),x,i,d,f:f<0?0:day(f)};S.goals=[...S.goals,g];done(`Nuevo objetivo: «${x}». Premio: +${d} en ${ST[i][1]}.`,0,{k:'goal',w:x,g:i,d})}};
+$('goals').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const id=b.dataset.g,mia=msg?.tipo==='objetivo'&&msg.id===id;
+ if(b.dataset.a==='ok'){if(mia)answer();award(id)}else{const g=S.goals.find(g=>g.id===id);if(!g)return;
+  open('¿Quitar este objetivo?',`<p>${esc(g.x)}</p>`,'Quitarlo');$('ok').onclick=()=>{if(mia)answer();keep();S.goals=S.goals.filter(q=>q.id!==id);done('Objetivo retirado: «'+g.x+'».')}}};
+$('jgoals').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=S.goals.find(g=>g.id===b.dataset.g);if(!g||msg)return;
+ open('¿Objetivo conseguido?',`<p>${esc(g.x)}</p><p>Laura tiene que confirmarlo.</p>`,'Sí, avisar a la míster');$('ok').onclick=()=>tell('objetivo',g.x,g.id)};
+/* Gráfica de la media */
+const graph=(el,empty)=>{const h=S.hl;if(h.length<2){el.innerHTML=`<p>Ahora está en ${avg()}. ${empty}</p>`;return}
+ const W=Math.max(260,el.clientWidth),H=190,L=8,R=44,T=26,B=24,t0=h[0].t,t1=Math.max(Date.now(),h.at(-1).t,t0+1),ms=h.map(q=>q.m),lo=Math.max(0,Math.min(...ms)-8),hi=Math.min(99,Math.max(...ms)+8);
+ const X=t=>L+(W-L-R)*(t-t0)/(t1-t0),Y=m=>T+(H-T-B)*(1-(m-lo)/(hi-lo||1)),cur=h.at(-1).m;
+ let d=`M${X(t0)} ${Y(h[0].m)}`;for(const q of h.slice(1))d+=`H${X(q.t).toFixed(1)}V${Y(q.m).toFixed(1)}`;d+=`H${X(t1)}`;
+ const f=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+ const cuts=[[50,'Plata'],[70,'Oro'],[85,'Icono']].filter(c=>c[0]>lo&&c[0]<hi);
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Media: empezó en ${h[0].m} y ahora está en ${cur}. Máximo ${Math.max(...ms)}, mínimo ${Math.min(...ms)}.">${cuts.map(c=>`<path d="M${L} ${Y(c[0])}H${W-R}" stroke="#ffffff40" stroke-dasharray="4 5"/><text x="${L}" y="${Y(c[0])-5}">${c[1]}</text>`).join('')}<path d="${d}V${H-B}H${X(t0)}Z" fill="#ffd97826"/><path d="${d}" fill="none" stroke="#ffd978" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(t1)}" cy="${Y(cur)}" r="5" fill="#ffd978"/><text class="big" x="${X(t1)+10}" y="${Y(cur)+7}">${cur}</text><text x="${L}" y="${H-5}">${f(t0)}</text>${f(t0)!==f(t1)?`<text x="${W-R}" y="${H-5}" text-anchor="end">${f(t1)}</text>`:''}</svg><p>Máximo ${Math.max(...ms)}, mínimo ${Math.min(...ms)}.</p>`};
+/* Resumen del domingo: de lunes a domingo */
+const week=(el,boss)=>{const n=new Date(),sun=n.getDay()===0,a=new Date(n.getFullYear(),n.getMonth(),n.getDate()-((n.getDay()+6)%7)-(sun?0:7)),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+7),key=`${a.getFullYear()}-${a.getMonth()+1}-${a.getDate()}`;
+ const L=S.log.filter(l=>l.t>=a&&l.t<b);
+ if(!L.length){el.innerHTML='<h2>Resumen del domingo</h2><p>'+(sun?'Esta semana no ha pasado nada. Sospechoso.':'El próximo sale el domingo, con lo mejor y lo peor de la semana.')+'</p>';return}
+ const net=[0,0,0,0,0,0];for(const l of L)if(l.e&&'a'in l.e&&ST[l.e.i])net[l.e.i]+=l.e.b-l.e.a;
+ const up=net.indexOf(Math.max(...net)),dn=net.indexOf(Math.min(...net)),inn=S.hl.filter(q=>q.t<b),z=inn.at(-1)?.m,y=(inn.filter(q=>q.t<a).at(-1)||inn[0])?.m;
+ const cnt=(...k)=>L.filter(l=>k.includes(l.e?.k)).length,D=[];
+ if(z!=null)D.push(['Media',y===z?z:y+' → '+z]);if(net[up]>0)D.push(['Lo mejor',ST[up][1]+' '+sg(net[up])]);if(net[dn]<0)D.push(['Lo peor',ST[dn][1]+' '+sg(net[dn])]);
+ if(cnt('ok'))D.push(['Objetivos cumplidos',cnt('ok')]);if(cnt('am','ban'))D.push(['Amarillas',cnt('am','ban')]);if(cnt('sp'))D.push(['Cartas especiales',cnt('sp')]);
+ const fr=S.frase?.w===key?S.frase.x:'';
+ el.innerHTML=`<h2>${sun?'Resumen de esta semana':'Resumen de la semana pasada'}</h2><dl>${D.map(q=>`<div><dt>${q[0]}</dt><dd>${esc(q[1])}</dd></div>`).join('')}</dl>${fr?`<blockquote>«${esc(fr)}»</blockquote>`:boss?'':'<p>La míster aún no ha dejado su frase.</p>'}${boss?`<button class="alt" style="width:100%">${fr?'Cambiar mi frase':'Escribir la frase de la míster'}</button>`:''}`;
+ if(boss)el.querySelector('button').onclick=()=>{open('La frase de la míster',own('fx','Tu valoración de la semana','Buen partido, pero que no se confíe'),'Dejar la frase');$('fx').value=fr;$('ok').disabled=!fr;$('fx').oninput=()=>$('ok').disabled=!$('fx').value.trim();
+  $('ok').onclick=()=>{const x=$('fx').value.trim();if(!x)return;S.frase={w:key,x};done('La frase de la míster: «'+x+'».',0,{k:'fr',w:x})}}};
+const extra=()=>{$('gempty').hidden=S.goals.length>0;$('gnew').disabled=S.goals.length>4;$('gnew').textContent=S.goals.length>4?'Ya tiene 5, que espabile':'Poner un objetivo';
+ $('goals').innerHTML=S.goals.map(g=>goalHtml(g,`<button data-g="${esc(g.id)}" data-a="ok">Conseguido</button><button class="alt" data-g="${esc(g.id)}" data-a="no">Quitar</button>`)).join('');graph($('gr'),'La gráfica sale con el próximo cambio.');week($('wk'),1)};
+const jextra=()=>{$('jgempty').hidden=S.goals.length>0;$('jgoals').innerHTML=S.goals.map(g=>{const w=msg?.tipo==='objetivo'&&msg.id===g.id;return goalHtml(g,`<button data-g="${esc(g.id)}" ${msg||late(g)?'disabled':''}>${w?'Esperando a la míster':'¡Conseguido!'}</button>`)}).join('');graph($('jgr'),'La gráfica sale con el próximo cambio.');week($('jwk'),0)};
+let gw=0;const rs=new ResizeObserver(()=>{if(innerWidth===gw)return;gw=innerWidth;if(!$('s4').hidden)graph($('gr'),'');if(!$('s6').hidden)graph($('jgr'),'')});rs.observe(document.body);
+/* Cambios a lo grande */
+let cola=[],vistos=0,anim=0;
+const paper=()=>calm?'':Array.from({length:36},(_,i)=>`<i class="conf" style="left:${(i*37)%100}%;background:${['#ffd978','#fff3e6','#a5f0b4','#ff9db0'][i%4]};animation-delay:${(i*53%90)/100}s"></i>`).join('');
+const count=(a,b)=>{const el=$('rn'),t0=performance.now(),id=++anim;if(calm){el.textContent=b;return}const f=t=>{if(id!==anim)return;const k=Math.min(1,Math.max(0,(t-t0-350)/1000)),e=1-(1-k)**3;el.textContent=Math.round(a+(b-a)*e);if(k<1)requestAnimationFrame(f)};el.textContent=a;requestAnimationFrame(f)};
+const next=()=>{const l=cola.shift();if(!l){$('rev').close();return}
+ vistos=Math.max(vistos,l.n);pon(KEY+'-visto',vistos);const e=l.e||{},W=e.w?`<p>${esc(e.w)}</p>`:'';let h='',num=null;
+ const tr=e.u?`<div class="tier">${e.up?'¡Subes a carta '+TN[e.u]+'!':'Bajas a carta '+TN[e.u]}</div>`:'';
+ if(e.k==='stat'||e.k==='ok'){const d=e.b-e.a;num=e;h=`<h1>${e.k==='ok'?'¡Objetivo cumplido!':(d<0?'Te ha bajado ':'Te ha subido ')+ST[e.i][1]}</h1>${e.k==='ok'?'<p>'+ST[e.i][1]+'</p>':''}<div class="num" id="rn"></div><div class="dif ${d<0?'dn':''}">${d?sg(d):'Ya estaba a tope'}</div>${W}${tr}${e.up||e.k==='ok'?paper():''}`}
+ else if(e.k==='sign')h=`<h1>¡Te han fichado!</h1>${mine()}<p>${esc(l.x)}</p>${paper()}`;
+ else if(e.k==='am')h=`<h1>Tarjeta amarilla</h1><div class="tarj"></div>${W}<p>A la próxima, banquillo.</p>`;
+ else if(e.k==='ban')h=`<h1>¡Al banquillo!</h1><div class="tarj"></div><p>Para volver: ${esc(e.w||'')}</p>`;
+ else if(e.k==='sp'&&SP[e.s])h=`<h1>¡Carta especial!</h1><div class="sp">${esc(SP[e.s][0])}<small>${esc(SP[e.s][1])}</small></div>${paper()}`;
+ else if(e.k==='goal'&&ST[e.g])h=`<h1>Nuevo objetivo</h1><p class="tier">${esc(e.w)}</p><div class="dif">+${+e.d} en ${ST[e.g][1]}</div>`;
+ else if(e.k==='fr')h=`<h1>La frase de la míster</h1><p class="tier">«${esc(e.w)}»</p>`;
+ else h=`<h1>Habla la míster</h1><p class="tier">${esc(l.x)}</p>`;
+ $('rin').innerHTML=h+`<div class="ctl"><button id="rok">${cola.length?'Siguiente':'Ver mi carta'}</button>${cola.length?`<button class="alt" id="rskip">Saltar (${cola.length})</button>`:''}</div>`;
+ $('rok').onclick=next;if(cola.length)$('rskip').onclick=()=>$('rev').close();if(!$('rev').open)$('rev').showModal();$('rev').scrollTop=0;$('rok').focus({preventScroll:true});if(num)count(num.a,num.b)};
+$('rev').addEventListener('close',()=>{cola=[];vistos=S.n;pon(KEY+'-visto',vistos);if(!$('s6').hidden&&!calm&&$('hisj').firstElementChild)enter($('hisj'))});
+const reveal=()=>{if(vistos>S.n)vistos=0;const live=new Set(S.log.map(l=>l.n));cola=cola.filter(l=>live.has(l.n));const top=Math.max(vistos,...cola.map(l=>l.n)),nw=S.log.filter(l=>l.n>top);if(!nw.length)return;
+ cola=[...cola,...nw].slice(-8);if(!$('rev').open)next();else if($('rok')){$('rok').textContent='Siguiente'}};
 const EXC=['Fue sin querer','Que lo revise el VAR','Tenía hambre, no era yo','Pido la revisión a cambio de un beso'];
 const when=t=>new Date(t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const player=anim=>{if(!S.signed){if($('s5').hidden)show(5);$('hisw').innerHTML=mine();return}
@@ -273,12 +376,12 @@ const player=anim=>{if(!S.signed){if($('s5').hidden)show(5);$('hisw').innerHTML=
  $('jnews').textContent=S.log.at(-1)?.x||'';
  $('jcond').hidden=S.yellow<1;$('jcond').textContent=S.yellow>1?'Estás en el banquillo. Para volver: '+(S.pen||'que te perdone'):'Tienes una amarilla. Con otra, al banquillo.';
  $('jdone').hidden=S.yellow<2;$('jdone').disabled=$('jprot').disabled=!!msg;
- $('jwait').textContent=msg?(msg.tipo==='cumplida'?'Esperando a que la míster confirme que has cumplido.':'Protesta enviada: «'+msg.x+'». A ver qué dice.'):'';
+ $('jwait').textContent=msg?(msg.tipo==='objetivo'?'Esperando a que la míster confirme el objetivo.':msg.tipo==='cumplida'?'Esperando a que la míster confirme que has cumplido.':'Protesta enviada: «'+msg.x+'». A ver qué dice.'):'';
  $('jstats').innerHTML=ST.map((s,i)=>`<div class="stat"><span>${s[1]}</span><b>${S.stats[i]}</b><i style="--w:${S.stats[i]}%"></i></div>`).join('');
  $('jlog').innerHTML=S.log.slice().reverse().map(l=>`<li class="${l.n>seen?'new':''}">${esc(l.x)}<small>${esc(when(l.t))}</small></li>`).join('');
  $('jempty').hidden=S.album.length>0;$('jalbum').innerHTML=S.album.slice().reverse().map(a=>`<div class="sp">${esc(SP[a.k][0])}<small>${esc(SP[a.k][1])}<br>${esc(a.d)}</small></div>`).join('');
- pon(KEY+'-visto',S.n)};
-const tell=(tipo,x)=>{msg={tipo,x,t:Date.now()};send('novio',JSON.stringify(msg));$('dlg').close();player()};
+ jextra();reveal()};
+const tell=(tipo,x,id)=>{msg={tipo,x,t:Date.now(),...(id?{id}:{})};send('novio',JSON.stringify(msg));$('dlg').close();player()};
 $('jdone').onclick=()=>{open('¿Seguro que has cumplido?','<p>Laura tiene que confirmarlo.</p>','Sí, avisar a la míster');$('ok').onclick=()=>tell('cumplida','')};
 $('jprot').onclick=()=>{let p='';open('¿Qué alegas?',EXC.map(p=>`<button class="why">${p}</button>`).join('')+own('jw','O escribe tu excusa','Señoría, yo solo…'),'Enviar protesta');$('ok').disabled=true;
  const mark=picks(x=>{p=x?x.textContent:'';$('jw').value='';$('ok').disabled=!p});$('jw').oninput=()=>{mark(null);p=$('jw').value.trim();$('ok').disabled=!p};$('ok').onclick=()=>p&&tell('protesta',p)};
@@ -287,7 +390,7 @@ let ready=false;
 const got=(k,v,all)=>{if(k in out)return false;
  if(k==='foto'){v=v||'';if(v===S.photo)return false;S.photo=String(v);return true}
  if(k==='novio'){const m=v?parse(v):null;if(JSON.stringify(m)===JSON.stringify(msg))return false;msg=m;return true}
- if(k==='estado'){if(v==null){if(!S.signed&&!all)return false;if(all&&ROL==='m'&&!S.signed)return false;S={...blank(),photo:S.photo};seen=0;return true}
+ if(k==='estado'){if(v==null){if(!S.signed&&!all)return false;if(all&&ROL==='m'&&!S.signed)return false;S={...blank(),photo:S.photo};seen=vistos=0;cola=[];pon(KEY+'-visto',0);if($('rev').open)$('rev').close();return true}
   const o=clean(parse(v));if(!o||(!all&&o.rev<=S.rev))return false;S={...o,photo:S.photo,step:S.step};return true}
  return false};
 const paint=(boot,ch)=>{save();if(ROL==='n'){if(boot||ch)player(ch&&!boot);return}
@@ -310,7 +413,7 @@ const boot=()=>{$('t7').textContent='Cargando…';
  if(ROL==='borrar'){$('t7').textContent='Empezar de cero';$('p7').textContent='Borra las notas, la foto y todo lo guardado. No se puede recuperar.';const b=$('b7');b.hidden=false;b.textContent='Borrarlo todo';
   b.onclick=async()=>{b.disabled=true;try{const a=await fetch(URLB+'.json',{method:'DELETE'});if(!a.ok)throw 0;try{Object.keys(localStorage).filter(k=>k.startsWith('mister-laura-')).forEach(k=>localStorage.removeItem(k))}catch(e){}$('t7').textContent='Todo a cero';$('p7').textContent='Ya puedes mandarle el enlace a Laura.';b.hidden=true}catch(e){$('p7').textContent='No se ha podido borrar. Prueba otra vez.';b.disabled=false}};return}
  pon('mister-laura-enlace','#'+ROL+'-'+SALA);if(ROL==='n'){document.title='Mi carta';document.querySelector('[name=apple-mobile-web-app-title]').content='Mi carta'}
- seen=+lee(KEY+'-visto')||0;
+ seen=vistos=+lee(KEY+'-visto')||0;
  const c=parse(lee(KEY));if(c?.S){const o=clean(c.S);if(o){S=o;msg=c.msg||null;out=c.out||{};S.step=+lee(KEY+'-paso')||0;cached=true}}
  listen();if(Object.keys(out).length)flush()};
 $('dlg').onclick=e=>{if(e.target!==$('dlg'))return;const q=$('dlg').getBoundingClientRect();if(e.clientY<q.top||e.clientY>q.bottom||e.clientX<q.left||e.clientX>q.right)$('dlg').close()};
