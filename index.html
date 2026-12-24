@@ -58,7 +58,7 @@ background:conic-gradient(from 150deg at 50% -8%,transparent 0 4deg,#ffffff1c 6d
 </style>
 <main>
 <p id="net" role="status" style="margin:0;max-width:none;padding:10px 16px;background:var(--gold);color:var(--dark);text-align:center;font-weight:600" hidden></p>
-<section class="stage" id="s7"><h1 id="t7">Cargando…</h1><p id="p7"></p><button id="b7" hidden></button></section>
+<section class="stage" id="s7"><h1 id="t7">Cargando…</h1><p id="p7"></p><div id="w7" style="width:min(100%,320px)" hidden><label for="i7" style="font-weight:600">Escribe BORRAR para confirmar</label><input type="text" id="i7" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" style="text-align:center;margin-top:8px"></div><button id="b7" hidden></button></section>
 <section class="stage" id="s0" hidden>
  <h1>Laura, ha llegado un sobre para ti</h1>
  <button id="pack" aria-label="Abrir el sobre"></button>
@@ -422,8 +422,8 @@ let cached=false;
 const boot=()=>{$('t7').textContent='Cargando…';
  if(!ROL||!SALA){$('t7').textContent='Falta un trozo del enlace';$('p7').textContent='Abre el enlace completo, tal como te lo mandaron.';return}
  if(!/^https?:/.test(DB)){$('t7').textContent='Falta conectar la base de datos';return}
- if(ROL==='borrar'){$('t7').textContent='Empezar de cero';$('p7').textContent='Borra las notas, la foto y todo lo guardado. No se puede recuperar.';const b=$('b7');b.hidden=false;b.textContent='Borrarlo todo';
-  b.onclick=async()=>{b.disabled=true;try{const a=await fetch(URLB+'.json',{method:'DELETE'});if(!a.ok)throw 0;try{Object.keys(localStorage).filter(k=>k.startsWith('mister-laura-')).forEach(k=>localStorage.removeItem(k))}catch(e){}$('t7').textContent='Todo a cero';$('p7').textContent='Ya puedes mandarle el enlace a Laura.';b.hidden=true}catch(e){$('p7').textContent='No se ha podido borrar. Prueba otra vez.';b.disabled=false}};return}
+ if(ROL==='borrar'){$('t7').textContent='Empezar de cero';$('p7').textContent='Borra las notas, la foto y todo lo guardado. No se puede recuperar.';const b=$('b7');b.hidden=false;b.textContent='Borrarlo todo';b.disabled=true;$('w7').hidden=false;const sure=()=>$('i7').value.trim().toUpperCase()==='BORRAR';$('i7').oninput=()=>b.disabled=!sure();
+  b.onclick=async()=>{if(!sure())return;b.disabled=true;try{const a=await fetch(URLB+'.json',{method:'DELETE'});if(!a.ok)throw 0;try{Object.keys(localStorage).filter(k=>k.startsWith('mister-laura-')).forEach(k=>localStorage.removeItem(k))}catch(e){}$('t7').textContent='Todo a cero';$('p7').textContent='Ya puedes mandarle el enlace a Laura.';b.hidden=true;$('w7').hidden=true}catch(e){$('p7').textContent='No se ha podido borrar. Prueba otra vez.';b.disabled=false}};return}
  pon('mister-laura-enlace','#'+ROL+'-'+SALA);if(ROL==='n'){document.title='Mi carta';document.querySelector('[name=apple-mobile-web-app-title]').content='Mi carta'}
  seen=vistos=+lee(KEY+'-visto')||0;
  const c=parse(lee(KEY));if(c?.S){const o=clean(c.S);if(o){S=o;msg=c.msg||null;out=c.out||{};S.step=+lee(KEY+'-paso')||0;cached=true}}
