@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>La míster Laura</title>
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="La míster">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#6d0f2b;--deep:#4a081c;--ink:#fff3e6;--soft:#f3c9c4;--gold:#ffd978;--dark:#3a0615}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,b.n,button{font-family:"Saira Condensed",Impact,sans-serif}
+h1{font-size:clamp(34px,9vw,48px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:28px;line-height:1.1;margin:0 0 6px}
+p{margin:8px 0;max-width:46ch}
+button{font-size:20px;font-weight:600;min-height:48px;border:0;border-radius:10px;padding:8px 18px;background:var(--gold);color:var(--dark);cursor:pointer}
+button.alt{background:var(--deep);color:var(--ink)}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #fff;outline-offset:3px}
+button:disabled{opacity:.45}
+input[type=text]{font:600 18px Saira,sans-serif;width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--soft);border-radius:10px;background:var(--deep);color:var(--ink)}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin:0}
+[hidden]{display:none!important}
+button,label{touch-action:manipulation}
+input[type=range]{touch-action:pan-y}
+html:has(dialog[open]){overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.stage{min-height:100svh;padding:28px 16px 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;
+background:conic-gradient(from 150deg at 50% -8%,transparent 0 4deg,#ffffff1c 6deg 13deg,transparent 15deg 25deg,#ffffff24 27deg 34deg,transparent 36deg 46deg,#ffffff1c 48deg 55deg,transparent 57deg),radial-gradient(ellipse at 50% 38%,#b32148,var(--bg) 60%,var(--deep))}
+.stage p{margin-inline:auto}
+#pack{position:relative;width:min(66vw,270px);aspect-ratio:5/7;padding:0;border-radius:4px;background:linear-gradient(115deg,#d9a63c,#fff0b8 28%,#e2ae45 45%,#ffe9a3 66%,#c98f2a);box-shadow:0 26px 40px #2b0410aa;animation:bob 2.6s ease-in-out infinite;overflow:hidden}
+#pack::before,#pack::after{content:"";position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#8a5a1677 0 3px,#fff6cf88 3px 7px)}
+#pack::before{top:0}#pack::after{bottom:0}
+#pack svg{width:78%;display:block;margin:0 auto}
+#pack b{display:block;font-size:38px;line-height:1}
+#pack span{font-size:19px}
+@keyframes bob{50%{transform:translateY(-9px) rotate(1.2deg)}}
+.go{animation:rip .85s ease-in forwards!important}
+@keyframes rip{30%{transform:rotate(-4deg) scale(1.04)}45%{transform:rotate(4deg) scale(1.07)}100%{transform:scale(1.7);opacity:0}}
+.card{--a:#8a4f2b;--b:#e0a077;--c:#b87047;--t:#2c1206;width:min(76vw,310px);aspect-ratio:5/7.2;position:relative;margin:auto;color:var(--t);filter:drop-shadow(0 20px 22px #2b041099);font-family:"Saira Condensed",Impact,sans-serif}
+.card.plata{--a:#7b8088;--b:#f4f5f7;--c:#b4b9c1;--t:#1d2127}
+.card.oro{--a:#a8741c;--b:#ffedb0;--c:#e5b246;--t:#3d2402}
+.card.icono{--a:#ffcf5c;--b:#fff;--c:#f7dfe2;--t:#6d0f2b}
+.edge,.face{position:absolute;clip-path:polygon(50% 0,60% 4%,100% 6%,100% 84%,50% 100%,0 84%,0 6%,40% 4%)}
+.edge{inset:0;background:linear-gradient(135deg,var(--a),var(--b) 40%,var(--a))}
+.face{inset:7px;background:linear-gradient(118deg,var(--c),var(--b) 34%,var(--c) 52%,var(--b) 74%,var(--c));overflow:hidden}
+.pic{position:absolute;right:3%;top:9%;width:72%;height:49%;display:flex;align-items:flex-end;justify-content:center}
+.pic svg{height:100%;max-width:100%}
+.pic img{width:92%;height:96%;object-fit:cover;border-radius:50% 50% 0 0}
+.top{position:absolute;left:9%;top:11%;text-align:center;line-height:.95}
+.top b{font-size:58px;font-weight:800;display:block}.top span{font-size:22px;font-weight:600}
+.nm{position:absolute;left:8%;right:8%;top:58%;border-bottom:2px solid currentColor;font-size:30px;font-weight:800;line-height:1.25;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{position:absolute;left:14%;right:12%;top:69%;display:grid;grid-template-columns:1fr 1fr;column-gap:16%;font-size:22px;line-height:1.16;font-weight:600;text-align:left}
+.st span{white-space:nowrap}.st b{display:inline-block;width:1.7em;font-weight:800}
+.bench{position:absolute;left:0;right:0;top:36%;background:#d41f36;color:#fff;font-size:27px;font-weight:800;text-align:center;transform:rotate(-8deg);padding:4px}
+</style>
+<main>
+<p id="net" role="status" style="margin:0;max-width:none;padding:10px 16px;background:var(--gold);color:var(--dark);text-align:center;font-weight:600" hidden></p>
+<section class="stage" id="s7"><h1 id="t7">Cargando…</h1><p id="p7"></p><button id="b7" hidden></button></section>
+<section class="stage" id="s0" hidden>
+ <h1>Laura, ha llegado un sobre para ti</h1>
+ <button id="pack" aria-label="Abrir el sobre"></button>
+ <p>Tócalo para abrirlo.</p>
+</section>
+<section class="stage" id="s1" hidden>
+ <h1>¡Te ha tocado la mejor carta!</h1>
+ <div id="hers"></div>
+ <p>99 en todo. No se puede bajar, porque es la verdad.</p>
+ <button id="next1">Hay otra carta en el sobre</button>
+</section>
+<section class="stage" id="s2" hidden>
+ <h1 id="t2"></h1>
+ <div id="his0"></div>
+ <p id="p2"></p>
+ <button id="next2">Ponerle nota</button>
+</section>
+
+<style>
+.wrap{max-width:1000px;margin:auto;padding:32px 16px 56px;display:grid;gap:28px}
+@media(min-width:760px){.wrap{grid-template-columns:330px minmax(0,1fr);align-items:start;gap:48px}.side{position:sticky;top:24px}}
+.side{text-align:center}
+.rate{padding:10px 0;border-bottom:1px solid #ffffff2e}
+.rate label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.rate output{font:800 32px/1 "Saira Condensed",sans-serif;color:var(--gold)}
+.file{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px dashed var(--soft);border-radius:10px;margin:14px 0;cursor:pointer;font-weight:600;position:relative}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+</style>
+<section id="s3" hidden><div class="wrap">
+ <div class="side" id="his1"></div>
+ <div><h1>Informe de la míster</h1>
+ <p>Ponle la nota que se merece. Sé justa. O no.</p>
+ <label for="name">Nombre del jugador</label>
+ <input type="text" id="name" maxlength="14" autocomplete="off" placeholder="Mi novio">
+ <label class="file"><span>Ponerle una foto (si quieres)</span><input type="file" id="photo" accept="image/*"></label>
+ <button class="alt" id="nopic" style="width:100%" hidden>Quitar la foto</button><p id="perr" role="alert"></p>
+ <div id="rates"></div>
+ <p><button id="sign" style="width:100%;margin-top:12px">Firmar el fichaje</button></p></div>
+</div></section>
+
+<style>
+.stat{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;background:none;color:var(--ink);border-radius:0;border-bottom:1px solid #ffffff2e;padding:10px 0;font:600 17px Saira,sans-serif}
+.stat b{font:800 32px/1 "Saira Condensed",sans-serif;color:var(--gold)}
+.stat i{grid-column:1/-1;height:8px;background:var(--deep);border-radius:4px;overflow:hidden}
+.stat i::after{content:"";display:block;height:100%;width:var(--w);background:var(--gold);transition:width .6s}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.row button{flex:1 1 150px}
+.yel{background:#ffe02e}
+#news{overflow-wrap:anywhere;min-height:56px;font:800 25px/1.15 "Saira Condensed",sans-serif;color:var(--gold);margin:14px auto 0}
+#album,.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px}
+.sp{background:linear-gradient(135deg,#fff,#f7dfe2);color:var(--bg);padding:14px;border:3px solid var(--gold);border-radius:10px;font:800 21px/1.1 "Saira Condensed",sans-serif}
+.sp small{display:block;font:400 14px/1.4 Saira,sans-serif;margin-top:6px}
+.sec{margin-top:34px}
+.ask{background:var(--ink);color:var(--dark);border-radius:14px;padding:16px;margin:14px 0;overflow-wrap:anywhere}
+.log{list-style:none;margin:8px 0;padding:0}.log li{padding:10px 0;border-bottom:1px solid #ffffff2e;overflow-wrap:anywhere}.log small{display:block;color:var(--soft);font-size:14px}.log .new small::after{content:" · nuevo";color:var(--gold);font-weight:600}
+div.stat{cursor:default}
+dialog{border:0;border-radius:16px;background:var(--deep);color:var(--ink);width:min(94vw,440px);max-height:88svh;overflow:auto;padding:20px}
+#ok{position:sticky;bottom:0;box-shadow:0 0 0 8px var(--deep);opacity:1}#ok:disabled{background:#8d6a55;color:#2c0a12}
+dialog::backdrop{background:#1d020bcc}
+.why{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;margin-top:8px;background:var(--bg);color:var(--ink);font:600 16px/1.3 Saira,sans-serif}
+.why.on{background:var(--gold);color:var(--dark)}.why.on b,.why.dn.on b{color:var(--dark)}
+.why b{font:800 24px "Saira Condensed",sans-serif;color:#a5f0b4}.why.dn b{color:#ffb0a8}
+</style>
+<section id="s4" hidden><div class="wrap">
+ <div class="side"><div id="ask" class="ask" hidden><h2 id="askt"></h2><p id="askp"></p><div class="row"><button id="yes"></button><button id="no" class="alt"></button></div></div><div id="his2"></div><p id="news" role="status"></p></div>
+ <div><h1>La míster Laura manda</h1>
+ <p>Toca una estadística para subirla o bajarla.</p>
+ 
+ <div id="stats"></div>
+ <div class="row"><button class="yel" id="yellow">Sacar amarilla</button><button id="special">Dar carta especial</button></div>
+ <p id="cond" style="font-weight:600;overflow-wrap:anywhere" hidden></p><button id="free" style="width:100%" hidden></button>
+ <div class="row"><button class="alt" id="undo">Deshacer lo último</button></div>
+ <div class="sec"><h2>Cartas especiales</h2><p id="empty">Todavía no se ha ganado ninguna.</p><div id="album"></div></div>
+ <div class="row sec"><button class="alt" id="edit">Cambiar nombre o foto</button><button class="alt" id="again">Volver a abrir el sobre</button></div>
+ </div>
+</div></section>
+<section class="stage" id="s5" hidden><h1>Todavía no te han fichado</h1><div id="hisw"></div><p>En cuanto la míster firme tu fichaje, verás aquí tu carta. Se actualiza sola.</p></section>
+<section id="s6" hidden><div class="wrap">
+ <div class="side"><div id="hisj"></div><p id="jnews" role="status" style="font:800 25px/1.15 'Saira Condensed',sans-serif;color:var(--gold);margin:14px auto 0;overflow-wrap:anywhere"></p></div>
+ <div><h1>Así te ve la míster</h1><p>Las notas solo las cambia Laura.</p>
+ <p id="jcond" style="font-weight:600;overflow-wrap:anywhere" hidden></p>
+ <div class="row"><button id="jdone" hidden>He cumplido la condena</button><button class="alt" id="jprot">Protestar al árbitro</button></div>
+ <p id="jwait" role="status" style="overflow-wrap:anywhere"></p>
+ <div id="jstats"></div>
+ <div class="sec"><h2>Lo que ha pasado</h2><ul class="log" id="jlog"></ul></div>
+ <div class="sec"><h2>Tus cartas especiales</h2><p id="jempty">Todavía no te has ganado ninguna.</p><div id="jalbum" class="alb"></div></div>
+ </div></div></section>
+</main>
+<dialog id="dlg" aria-label="Decisión de la míster"><div id="dbody"></div><button class="alt" id="close" style="width:100%;margin-top:14px;background:none;border:2px solid var(--soft)">Cerrar</button></dialog>
+
+<script>{
+/* Dirección de tu base de datos de Firebase (Realtime Database) */
+const DB='https://lali-mister-default-rtdb.europe-west1.firebasedatabase.app';
+const $=i=>document.getElementById(i);
+const lee=k=>{try{return localStorage.getItem(k)}catch(e){return null}},pon=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* El enlace dice quién eres: #m-codigo (míster), #n-codigo (novio), #borrar-codigo (empezar de cero) */
+const RE=/^#(m|n|borrar)-([a-z0-9]{20,40})$/,H=RE.exec(location.hash)||(location.hash.length<2&&RE.exec(lee('mister-laura-enlace')||''))||[],ROL=H[1],SALA=H[2],KEY='mister-laura-'+ROL+'-'+SALA;
+const URLB=DB.replace(/\/+$/,'')+'/salas/'+SALA;
+addEventListener('hashchange',()=>location.reload());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ST=[
+['MIM','Mimos',[['Abrazo por la espalda',4],['Masaje sin pedirlo',8],['Mimos hasta dormirme',6]],[['Prefirió el móvil',-6],['Me dio la espalda en la cama',-4]]],
+['HUM','Hacerme reír',[['Me dolía la barriga de reír',8],['Chiste malo, pero funcionó',3],['Bailecito ridículo',5]],[['Repitió el mismo chiste',-3],['Se rio solo él',-5]]],
+['DET','Detalles',[['Me trajo chocolate',6],['Se acordó de algo que dije',8],['Mensaje bonito porque sí',5]],[['No notó mi cambio de pelo',-8],['«¿Hoy era hoy?»',-10]]],
+['PAC','Paciencia',[['Esperó a que me arreglara',5],['Aguantó mi drama entero',8],['Vio mi serie sin quejarse',6]],[['Resopló. Lo oí.',-4],['«¿Te falta mucho?» x5',-6]]],
+['COC','Cocina',[['Me ayudó a cocinar',8],['Trajo el postre',6],['Repitió plato y me aplaudió',5]],[['Se sentó a esperar el plato',-5],['Dijo que le faltaba sal',-4]]],
+['ESC','Escuchar',[['Se acordó de lo que le conté',7],['Dejó el móvil para oírme',6],['Escuchó sin dar soluciones',8]],[['Dijo «sí, sí» y no era una pregunta',-7],['«¿Qué? Perdona»',-4]]]];
+const SP=[['Novio de la semana','Rendimiento impecable'],['Pinche del año','La mejor ayuda en mi cocina'],['Héroe del chocolate','Llegó justo a tiempo'],['Masajista titular','Manos de oro'],['Me hizo llorar de risa','Casi no respiro'],['Partidazo','Ese día lo hizo todo bien']];
+const PEN=['Traerme mi dulce favorito','Un masaje de 15 minutos','Yo elijo la peli y él no resopla','Una carta a mano con tres motivos para volver'];
+const dot=t=>/[.!?…]$/.test(t)?t:t+'.';
+const own=(id,label,ph)=>`<div style="margin-top:16px"><label for="${id}" style="font-weight:600">${label}</label><input type="text" id="${id}" maxlength="70" autocomplete="off" placeholder="${ph}"></div>`;
+const blank=()=>({step:0,name:'',photo:'',stats:[0,0,0,0,0,0],yellow:0,pen:'',album:[],hist:[],log:[],n:0,rev:0,signed:false});
+let S=blank(),msg=null,out={},busy=false,timer=0,seen=0;
+const save=()=>pon(KEY,JSON.stringify({S,msg,out}));
+const packet=()=>{const {step,photo,...d}=S;return JSON.stringify(d)};
+/* Bandeja de salida: lo que no se haya podido enviar se guarda y se reintenta */
+const send=(k,v,wait=0)=>{out[k]=v;save();clearTimeout(timer);timer=setTimeout(flush,wait)};
+const sync=(wait)=>{S.rev++;send('estado',packet(),wait)};
+const net=t=>{$('net').hidden=!t;$('net').textContent=t||''};
+const flush=async()=>{if(busy)return;busy=true;
+ try{for(let k;(k=Object.keys(out)[0]);){const v=out[k],c=new AbortController(),q=setTimeout(()=>c.abort(),12000);
+  const a=await fetch(`${URLB}/${k}.json`,{method:'PUT',body:JSON.stringify(v),signal:c.signal}).finally(()=>clearTimeout(q));
+  if(!a.ok)throw a.status;if(out[k]===v)delete out[k];else{const n=out[k];delete out[k];out[k]=n}save()}net('')}
+ catch(e){net(e===401||e===403?'La base de datos no da permiso. Revisa las reglas en Firebase.':'Sin conexión. Se enviará en cuanto vuelva.');clearTimeout(timer);timer=setTimeout(flush,4000)}
+ busy=false};
+addEventListener('online',flush);
+const avg=()=>Math.round(S.stats.reduce((a,b)=>a+b)/6);
+const tier=m=>m>=85?'icono':m>=70?'oro':m>=50?'plata':'bronce';
+const CAT=`<svg viewBox="0 0 200 210" aria-hidden="true"><path d="M30 210q4-58 70-58t70 58z" fill="#b32148"/><path d="M78 156l22 24 22-24-8-10H86z" fill="#fff3e6"/><path d="M44 92L40 34l40 24zM156 92l4-58-40 24z" fill="#e88f3c"/><path d="M50 76l-3-28 21 13zM150 76l3-28-21 13z" fill="#ffc7bd"/><ellipse cx="100" cy="103" rx="62" ry="54" fill="#f6a64f"/><path d="M162 103a62 54 0 0 1-104 40q70 10 90-72 14 14 14 32z" fill="#e88f3c"/><path d="M92 52h16l-3 24h-10zM72 58l10-4 4 18zM128 58l-10-4-4 18z" fill="#c96f22"/><ellipse cx="100" cy="126" rx="27" ry="20" fill="#fff3e6"/><ellipse cx="75" cy="102" rx="11" ry="13" fill="#2c1206"/><ellipse cx="125" cy="102" rx="11" ry="13" fill="#2c1206"/><circle cx="79" cy="97" r="4" fill="#fff"/><circle cx="129" cy="97" r="4" fill="#fff"/><path d="M93 116h14l-7 8z" fill="#d4526e"/><path d="M100 124q-3 11-13 8M100 124q3 11 13 8M46 118l-26-5M46 127l-25 5M154 118l26-5M154 127l25 5" fill="none" stroke="#2c1206" stroke-width="3" stroke-linecap="round"/><path d="M64 50L58 12l24 18L100 4l18 26 24-18-6 38q-36-12-72 0z" fill="#ffd23f" stroke="#a8741c" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="33" r="6" fill="#d41f36"/></svg>`;
+const BOY=`<svg viewBox="0 0 200 210" aria-hidden="true"><g fill="currentColor"><path d="M14 210q2-56 58-64h56q56 8 58 64z"/><path d="M80 116h40v40q-20 16-40 0z"/><ellipse cx="100" cy="84" rx="41" ry="48"/><path d="M56 82q-10-50 22-58 8-14 28-8 30-6 38 22 8 20-2 46z"/></g><text x="100" y="112" text-anchor="middle" font-size="76" font-weight="800" fill="#fff3e6" font-family="Saira Condensed,sans-serif">?</text></svg>`;
+const card=(cls,m,pos,name,pic,vals,bench)=>`<div class="card ${cls}"><div class="edge"></div><div class="face"><div class="pic">${pic}</div><div class="top"><b>${m}</b><span>${pos}</span></div><div class="nm">${esc(name)}</div><div class="st">${ST.map((s,i)=>`<span><b>${vals[i]}</b>${s[0]}</span>`).join('')}</div>${bench?'<div class="bench">En el banquillo</div>':''}</div></div>`;
+const mine=()=>card(tier(avg()),avg(),'NOV',(S.name.trim()||'Mi novio').toUpperCase(),/^data:image\//.test(S.photo)?`<img alt="" src="${esc(S.photo)}">`:BOY,S.stats,S.yellow>1);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const enter=el=>calm||el.firstElementChild.animate([{transform:'perspective(900px) rotateY(180deg) scale(.3)',opacity:0},{transform:'perspective(900px) rotateY(0) scale(1)',opacity:1}],{duration:900,easing:'cubic-bezier(.2,.9,.3,1)'});
+let turn=0;
+const flip=(el,html)=>{const me=++turn;if(calm){el.innerHTML=html;return}
+ el.firstElementChild.animate([{transform:'perspective(900px) rotateY(0)'},{transform:'perspective(900px) rotateY(90deg)'}],{duration:260,easing:'ease-in'}).onfinish=()=>{if(me!==turn)return;el.innerHTML=html;el.firstElementChild.animate([{transform:'perspective(900px) rotateY(-90deg)'},{transform:'perspective(900px) rotateY(0)'}],{duration:380,easing:'ease-out'})}};
+const list=()=>{
+ $('stats').innerHTML=ST.map((s,i)=>`<button class="stat" data-i="${i}"><span>${s[1]}</span><b>${S.stats[i]}</b><i style="--w:${S.stats[i]}%"></i></button>`).join('');
+ $('yellow').disabled=S.yellow>1;$('yellow').textContent=S.yellow>1?'Está en el banquillo':S.yellow===1?'Sacar segunda amarilla':'Sacar amarilla';
+ $('free').hidden=S.yellow<2;$('free').textContent=S.pen?'Ya ha cumplido, puede volver':'Le perdono, puede volver';$('cond').hidden=S.yellow<2||!S.pen;$('cond').textContent='Para volver: '+S.pen;$('undo').disabled=!S.hist.length;$('empty').hidden=S.album.length>0;
+ $('album').innerHTML=S.album.slice().reverse().map(a=>`<div class="sp">${esc(SP[a.k]?.[0]||'')}<small>${esc(SP[a.k]?.[1]||'')}<br>${esc(a.d)}</small></div>`).join('')};
+const show=(n,anim)=>{S.step=n;turn++;if(ROL==='m')pon(KEY+'-paso',n);for(let i=0;i<8;i++)$('s'+i).hidden=i!==n;
+ if(n===0){$('pack').classList.remove('go');$('pack').innerHTML=CAT+'<b>LAURA</b><span>Edición única</span>'}
+ if(n===1){$('hers').innerHTML=card('icono',99,'MÍS','LAURA',CAT,Array(6).fill(99));if(anim)enter($('hers'))}
+ if(n===2){$('t2').textContent=S.signed?'Y este es tu fichaje':'Vaya. Este viene sin valorar';$('p2').textContent=S.signed?'Sigue a tus órdenes, míster.':'Has fichado a este jugador. Llega con todo a 0 y solo tú puedes ponerle nota. Desde hoy, tú eres la míster.';$('next2').textContent=S.signed?'Volver a mi equipo':'Ponerle nota';$('his0').innerHTML=mine();if(anim)enter($('his0'))}
+ if(n===3){$('perr').textContent='';$('nopic').hidden=!S.photo;$('his1').innerHTML=mine();$('name').value=S.name;$('sign').textContent=S.signed?'Guardar cambios':'Firmar el fichaje';
+  $('rates').innerHTML=S.signed?'':ST.map((s,i)=>`<div class="rate"><label for="r${i}">${s[1]}<output id="o${i}">${S.stats[i]}</output></label><input type="range" id="r${i}" data-i="${i}" min="0" max="99" value="${S.stats[i]}"></div>`).join('')}
+ if(n===4){$('his2').innerHTML=mine();list()}
+ save();if(anim)scrollTo(0,0)};
+const keep=()=>{S.hist=[...S.hist,{stats:[...S.stats],yellow:S.yellow,pen:S.pen,album:[...S.album],n:S.n}].slice(-20)};
+const note=t=>{S.n++;S.log=[...S.log,{n:S.n,t:Date.now(),x:t}].slice(-40)};
+const done=(msg,quiet)=>{if(!quiet)note(msg);sync();list();flip($('his2'),mine());$('news').textContent=msg;$('dlg').close();
+ if(innerWidth<760)scrollTo({top:0,behavior:calm?'auto':'smooth'})};
+const setStat=(i,b,why)=>{const a=S.stats[i],t=tier(avg());keep();S.stats[i]=b;const u=tier(avg());
+ done(`${ST[i][0]} ${a} → ${b}. ${why}${u!==t?` Ahora es carta ${u}.`:''}`)};
+const clamp=v=>Math.max(0,Math.min(99,Math.round(+v)||0));
+/* Todas las ventanas funcionan igual: primero eliges o escribes, y solo el botón de abajo confirma. */
+const open=(title,body,ok,cls='')=>{$('dbody').innerHTML=`<h2 tabindex="-1" autofocus style="outline:0">${title}</h2>${body}<button id="ok" class="${cls}" style="width:100%;margin-top:14px">${ok}</button>`;
+ $('close').textContent='Cancelar';$('dlg').showModal();$('dlg').scrollTop=0;
+ const t=$('dbody').querySelector('input[type=text]');if(t)t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();t.blur()}}};
+const picks=cb=>{const all=[...$('dbody').querySelectorAll('.why')];
+ const mark=x=>all.forEach(y=>{y.classList.toggle('on',y===x);y.setAttribute('aria-pressed',y===x)});mark(null);
+ all.forEach(x=>x.onclick=()=>{const off=x.classList.contains('on');mark(off?null:x);cb(off?null:x)});return mark};
+$('pack').onclick=()=>{if($('pack').classList.contains('go'))return;$('pack').classList.add('go');setTimeout(()=>show(1,1),calm?0:800)};
+$('next1').onclick=()=>show(2,1);
+$('next2').onclick=()=>show(S.signed?4:3,1);
+$('name').oninput=e=>{S.name=e.target.value;$('his1').innerHTML=mine();S.signed?sync(500):save()};
+$('name').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('rates').oninput=e=>{const i=+e.target.dataset.i;S.stats[i]=+e.target.value;$('o'+i).textContent=S.stats[i];$('his1').innerHTML=mine();save()};
+$('photo').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('perr').textContent='';const im=new Image(),u=URL.createObjectURL(f);
+ const bad=()=>{URL.revokeObjectURL(u);$('perr').textContent='No he podido abrir esa foto. Prueba con otra o con una captura de pantalla.'};
+ im.onerror=bad;im.onload=()=>{try{const k=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,im.width*k);c.height=Math.max(1,im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(u);$('nopic').hidden=false;$('his1').innerHTML=mine();send('foto',S.photo)}catch(_){bad()}};im.src=u};
+$('nopic').onclick=()=>{S.photo='';$('nopic').hidden=true;$('his1').innerHTML=mine();send('foto',null)};
+$('sign').onclick=()=>{const first=!S.signed;S.signed=true;if(first)note(`¡Fichado! Media de ${avg()}.`);sync();show(4,1);enter($('his2'));$('news').textContent=first?`¡Fichado! Media de ${avg()}.`:''};
+$('stats').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,s=ST[i],was=S.stats[i];let why='';
+ open(`${s[1]}: ${was}`,[...s[2],...s[3]].map(w=>`<button class="why ${w[1]<0?'dn':''}" data-d="${w[1]}"><span>${w[0]}</span><b>${w[1]>0?'+':'−'}${Math.abs(w[1])}</b></button>`).join('')+own('mw','O escribe tu propio motivo','Lo que ha hecho esta vez')+`<div class="rate" style="border:0"><label for="man">Nota nueva<output id="mo" for="man"></output></label><input type="range" id="man" min="0" max="99" value="${was}"></div>`,'');
+ const upd=()=>{const v=+$('man').value;$('mo').textContent=v;$('ok').disabled=v===was;$('ok').textContent=v===was?'Elige motivo o mueve la nota':`Confirmar: ${was} → ${v}`};
+ const mark=picks(x=>{why=x?x.querySelector('span').textContent:'';$('mw').value='';$('man').value=clamp(was+(x?+x.dataset.d:0));upd()});
+ $('mw').oninput=()=>{if(why){why='';mark(null);$('man').value=was;upd()}};
+ $('man').oninput=upd;upd();
+ $('ok').onclick=()=>setStat(i,clamp($('man').value),dot($('mw').value.trim()||why||'Porque lo dice la míster'))};
+$('special').onclick=()=>{let k=-1;open('¿Qué se ha ganado?',SP.map((s,k)=>`<button class="why" data-k="${k}">${s[0]}</button>`).join(''),'Dar la carta');$('ok').disabled=true;
+ picks(x=>{k=x?+x.dataset.k:-1;$('ok').disabled=k<0});
+ $('ok').onclick=()=>{if(k<0)return;keep();S.album=[...S.album,{k,d:new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}];done('Carta especial: '+SP[k][0]+'.')}};
+$('yellow').onclick=()=>{if(S.yellow>1)return;
+ if(!S.yellow){open('¿Por qué se la sacas?',own('yw','Escribe el motivo (si quieres)','Él sabe lo que ha hecho'),'Sacar amarilla','yel');
+  $('ok').onclick=()=>{const t=$('yw').value.trim();keep();S.yellow=1;done('Tarjeta amarilla. '+(t?dot(t)+' ':'')+'A la próxima, banquillo.')};return}
+ let p='';open('Segunda amarilla. ¿Cómo se gana volver?','<p>Elige una condena o escribe la tuya. Luego confirma abajo.</p>'+PEN.map(p=>`<button class="why">${p}</button>`).join('')+own('yw','O escribe tu propia condena','Lo que tiene que hacer'),'Mandarlo al banquillo');$('ok').disabled=true;
+ const mark=picks(x=>{p=x?x.textContent:'';$('yw').value='';$('ok').disabled=!p});
+ $('yw').oninput=()=>{mark(null);p=$('yw').value.trim();$('ok').disabled=!p};
+ $('ok').onclick=()=>{if(!p)return;keep();S.yellow=2;S.pen=p;done('Segunda amarilla. ¡Al banquillo! Para volver: '+dot(p))}};
+$('free').onclick=()=>{keep();S.yellow=0;S.pen='';if(msg?.tipo==='cumplida')answer();done('Vuelve al campo. Que no se relaje.')};
+$('undo').onclick=()=>{const p=S.hist.pop();if(!p)return;S.log=S.log.filter(l=>l.n<=p.n);const {n,...q}=p;Object.assign(S,q);done('Deshecho. Aquí no ha pasado nada.',1)};
+$('edit').onclick=()=>show(3,1);$('again').onclick=()=>show(0,1);$('close').onclick=()=>$('dlg').close();
+const clean=v=>{if(!v||!Array.isArray(v.stats)||v.stats.length!==6)return null;const o={...blank(),...v},alb=a=>Array.isArray(a)?a.filter(x=>x&&SP[x.k]):[];
+ o.stats=o.stats.map(clamp);o.name=String(o.name||'').slice(0,14);o.photo=String(o.photo||'');o.pen=String(o.pen||'');o.yellow=[0,1,2].includes(o.yellow)?o.yellow:0;o.album=alb(o.album);o.rev=+o.rev||0;o.n=+o.n||0;
+ o.hist=Array.isArray(o.hist)?o.hist.filter(x=>x&&Array.isArray(x.stats)&&x.stats.length===6&&Array.isArray(x.album)):[];o.log=Array.isArray(o.log)?o.log.filter(x=>x&&x.x):[];return o};
+const parse=t=>{try{return JSON.parse(t)}catch(e){return null}};
+/* Lado de la míster: lo que pide el novio */
+const answer=()=>{msg=null;send('novio',null);ask()};
+const ask=()=>{$('ask').hidden=!msg;if(!msg)return;const c=msg.tipo==='cumplida';
+ $('askt').textContent=c?'Dice que ha cumplido':'El jugador protesta';$('askp').textContent=c?(S.pen||'Pide volver al campo.'):'«'+msg.x+'»';
+ $('yes').textContent=c?'Es verdad, que vuelva':'Tiene razón';$('no').textContent=c?'No cuela':'Protesta denegada'};
+$('yes').onclick=()=>{const m=msg;if(!m)return;if(m.tipo==='cumplida'){if(S.yellow>1)$('free').onclick();else answer();return}answer();keep();done('Protesta aceptada: «'+m.x+'».');};
+$('no').onclick=()=>{const m=msg;if(!m)return;answer();keep();done(m.tipo==='cumplida'?'No cuela. Sigue en el banquillo.':'Protesta denegada: «'+m.x+'».')};
+/* Lado del novio */
+const EXC=['Fue sin querer','Que lo revise el VAR','Tenía hambre, no era yo','Pido la revisión a cambio de un beso'];
+const when=t=>new Date(t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const player=anim=>{if(!S.signed){if($('s5').hidden)show(5);$('hisw').innerHTML=mine();return}
+ const first=$('s6').hidden;if(first)show(6);
+ if(anim&&!first)flip($('hisj'),mine());else{turn++;$('hisj').innerHTML=mine()}
+ $('jnews').textContent=S.log.at(-1)?.x||'';
+ $('jcond').hidden=S.yellow<1;$('jcond').textContent=S.yellow>1?'Estás en el banquillo. Para volver: '+(S.pen||'que te perdone'):'Tienes una amarilla. Con otra, al banquillo.';
+ $('jdone').hidden=S.yellow<2;$('jdone').disabled=$('jprot').disabled=!!msg;
+ $('jwait').textContent=msg?(msg.tipo==='cumplida'?'Esperando a que la míster confirme que has cumplido.':'Protesta enviada: «'+msg.x+'». A ver qué dice.'):'';
+ $('jstats').innerHTML=ST.map((s,i)=>`<div class="stat"><span>${s[1]}</span><b>${S.stats[i]}</b><i style="--w:${S.stats[i]}%"></i></div>`).join('');
+ $('jlog').innerHTML=S.log.slice().reverse().map(l=>`<li class="${l.n>seen?'new':''}">${esc(l.x)}<small>${esc(when(l.t))}</small></li>`).join('');
+ $('jempty').hidden=S.album.length>0;$('jalbum').innerHTML=S.album.slice().reverse().map(a=>`<div class="sp">${esc(SP[a.k][0])}<small>${esc(SP[a.k][1])}<br>${esc(a.d)}</small></div>`).join('');
+ pon(KEY+'-visto',S.n)};
+const tell=(tipo,x)=>{msg={tipo,x,t:Date.now()};send('novio',JSON.stringify(msg));$('dlg').close();player()};
+$('jdone').onclick=()=>{open('¿Seguro que has cumplido?','<p>Laura tiene que confirmarlo.</p>','Sí, avisar a la míster');$('ok').onclick=()=>tell('cumplida','')};
+$('jprot').onclick=()=>{let p='';open('¿Qué alegas?',EXC.map(p=>`<button class="why">${p}</button>`).join('')+own('jw','O escribe tu excusa','Señoría, yo solo…'),'Enviar protesta');$('ok').disabled=true;
+ const mark=picks(x=>{p=x?x.textContent:'';$('jw').value='';$('ok').disabled=!p});$('jw').oninput=()=>{mark(null);p=$('jw').value.trim();$('ok').disabled=!p};$('ok').onclick=()=>p&&tell('protesta',p)};
+/* Llegadas en directo */
+let ready=false;
+const got=(k,v,all)=>{if(k in out)return false;
+ if(k==='foto'){v=v||'';if(v===S.photo)return false;S.photo=String(v);return true}
+ if(k==='novio'){const m=v?parse(v):null;if(JSON.stringify(m)===JSON.stringify(msg))return false;msg=m;return true}
+ if(k==='estado'){if(v==null){if(!S.signed&&!all)return false;if(all&&ROL==='m'&&!S.signed)return false;S={...blank(),photo:S.photo};seen=0;return true}
+  const o=clean(parse(v));if(!o||(!all&&o.rev<=S.rev))return false;S={...o,photo:S.photo,step:S.step};return true}
+ return false};
+const paint=(boot,ch)=>{save();if(ROL==='n'){if(boot||ch)player(ch&&!boot);return}
+ if(boot){const st=S.signed?(S.step>=3?4:lee(KEY+'-paso')===null?4:S.step):Math.min(S.step,3);show(st)}
+ else if(ch){if(!S.signed)show(0);else if(S.step===4)show(4);else save()}
+ ask()};
+let es=null;
+const listen=()=>{es?.close();es=new EventSource(URLB+'.json');
+ es.addEventListener('put',e=>{const m=parse(e.data);if(!m)return;let ch=false;
+  if(m.path==='/'){const d=m.data||{};for(const k of['foto','novio','estado'])ch=got(k,d[k]??null,1)||ch}else ch=got(m.path.slice(1),m.data);
+  const boot=!ready;ready=true;if(!Object.keys(out).length)net('');paint(boot,ch)});
+ es.addEventListener('cancel',()=>{es.close();net('La base de datos no da permiso. Revisa las reglas en Firebase.')});
+ es.onerror=()=>{net('Sin conexión con la base de datos. Reintentando…');fetch(URLB+'/estado.json').then(a=>{if(a.status===401||a.status===403)net('La base de datos no da permiso. Revisa las reglas en Firebase.');else if(a.status===404)net('No encuentro la base de datos. Revisa la dirección.')}).catch(()=>{});if(es.readyState===2)setTimeout(()=>document.hidden||listen(),4000);
+  if(!ready&&cached){ready=true;paint(true,false)}}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ROL&&ROL!=='borrar'){listen();flush()}});
+let cached=false;
+const boot=()=>{$('t7').textContent='Cargando…';
+ if(!ROL||!SALA){$('t7').textContent='Falta un trozo del enlace';$('p7').textContent='Abre el enlace completo, tal como te lo mandaron.';return}
+ if(!/^https?:/.test(DB)){$('t7').textContent='Falta conectar la base de datos';return}
+ if(ROL==='borrar'){$('t7').textContent='Empezar de cero';$('p7').textContent='Borra las notas, la foto y todo lo guardado. No se puede recuperar.';const b=$('b7');b.hidden=false;b.textContent='Borrarlo todo';
+  b.onclick=async()=>{b.disabled=true;try{const a=await fetch(URLB+'.json',{method:'DELETE'});if(!a.ok)throw 0;try{Object.keys(localStorage).filter(k=>k.startsWith('mister-laura-')).forEach(k=>localStorage.removeItem(k))}catch(e){}$('t7').textContent='Todo a cero';$('p7').textContent='Ya puedes mandarle el enlace a Laura.';b.hidden=true}catch(e){$('p7').textContent='No se ha podido borrar. Prueba otra vez.';b.disabled=false}};return}
+ pon('mister-laura-enlace','#'+ROL+'-'+SALA);if(ROL==='n'){document.title='Mi carta';document.querySelector('[name=apple-mobile-web-app-title]').content='Mi carta'}
+ seen=+lee(KEY+'-visto')||0;
+ const c=parse(lee(KEY));if(c?.S){const o=clean(c.S);if(o){S=o;msg=c.msg||null;out=c.out||{};S.step=+lee(KEY+'-paso')||0;cached=true}}
+ listen();if(Object.keys(out).length)flush()};
+$('dlg').onclick=e=>{if(e.target!==$('dlg'))return;const q=$('dlg').getBoundingClientRect();if(e.clientY<q.top||e.clientY>q.bottom||e.clientX<q.left||e.clientX>q.right)$('dlg').close()};
+boot();
+}</script></body></html>
